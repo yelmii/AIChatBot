@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 챗봇</title>
+    <script src=" https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+</head>
+
+<body>
+    <input type="text" id="sendInput">
+    <button type="button" onclick="startChat('#sendInput')">요청</button>
+    <div id="wrap">
+        <div id="message"></div>
+    </div>
+    <script>
+        function addMessageHistory(message) {
+            var chatHistory = $('#wrap');
+            var botMessage = $('<div class="bot-message"></div>').html(message);
+            chatHistory.append(botMessage);
+        }
+
+        function sendAPIRequest(prompt) {
+            $.ajax({
+                url: "https://api.openai.com/v1/engines/davinci-codex/completions",
+                method: 'POST',
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "***REMOVED***"
+                },
+                data: JSON.stringify({
+                    "prompt": prompt,
+                    "temperature": 0,
+                    "max_tokens": 500,
+                    "top_p": 1,
+                    "frequency_penalty": -1,
+                    "presence_penalty": 1
+                }),
+                success: function (data) {
+                    var text = data.choices[0].text;
+                    var message = text.replace(/\\n/g, "<br>");
+                    console.log(data);
+                    addMessageHistory(message);
+                }
+            });
+        }
+
+        function startChat(id) {
+            var prompt = $(id).val();
+            sendAPIRequest(prompt);
+        }
+        //const api_key = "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";
+
+    </script>
+</body>
+
+</html>
