@@ -1,0 +1,243 @@
+//리셋
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  word-break: keep-all;
+}
+
+html {
+  width: 100vw;
+}
+body {
+  width: 100vw;
+  color: #000;
+  overflow-x: hidden;
+  letter-spacing: -1px;
+  font-size: 14px;
+  font-family: "AppleSDGothicNeo";
+  font-weight: 200;
+  //padding-bottom: 64px;
+  //line-height:160%;
+}
+button,
+textarea,
+textarea::placeholder {
+  font-family: "AppleSDGothicNeo";
+  font-weight: 200;
+}
+.scroll-none {
+  overflow: hidden;
+}
+
+img {
+  border: 0;
+  //width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: #000;
+}
+
+ul,
+li,
+ol {
+  list-style: none;
+}
+
+address {
+  font-style: normal;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: 16px;
+  font-weight: normal;
+}
+
+.hidden {
+  display: none;
+}
+
+.hide-font {
+  font-size: 0;
+  text-indent: -999999px;
+}
+//width
+@for $i from 1 through 10 {
+  .width-#{$i}0 {
+    width: ($i * 10%);
+  }
+
+  input[type="number"].width#{$i}0 {
+    width: ($i * 10%);
+  }
+}
+.w-auto {
+  width: auto;
+}
+
+//padding
+.p-LR-16 {
+  padding: 0 16px;
+}
+.p-LR-20 {
+  padding: 0 20px;
+}
+
+.pt-10 {
+  padding-top: 10px;
+}
+
+.pt-20 {
+  padding-top: 20px;
+}
+
+.p-10 {
+  padding: 10px;
+}
+.p-20 {
+  padding: 20px;
+}
+
+//margin
+.mr-4 {
+  margin-right: 4px;
+}
+
+.mr-8 {
+  margin-right: 8px;
+}
+
+.mb-10 {
+  margin-bottom: 10px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.mb-30 {
+  margin-bottom: 30px;
+}
+
+.mt-10 {
+  margin-top: 10px;
+}
+
+.m-TB-20 {
+  margin: 20px 0;
+}
+.m-auto {
+  margin: 0 auto;
+}
+
+//폰트정렬
+.text-right {
+  text-align: right;
+}
+
+.text-center {
+  text-align: center;
+}
+
+//flex
+.flex {
+  display: flex;
+}
+
+.space-between {
+  display: flex;
+  justify-content: space-between;
+}
+
+.items-center {
+  display: flex;
+  align-items: center;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gap-4 {
+  gap: 4px;
+}
+
+.gap-10 {
+  gap: 10px;
+}
+
+//백그라운드 색깔
+.bg-primary {
+  background: $color-primary;
+}
+
+.bg-gray {
+  background: $color-bg-gray;
+}
+
+.bg-secondary {
+  background: $color-secondary;
+}
+
+.bg-secondary-0 {
+  background: $color-secondary-0;
+}
+
+.bg-red {
+  background: $color-red;
+}
+
+.bg-blue {
+  background: $color-blue;
+}
+
+.bg-orange {
+  background: $color-orange-0;
+}
+
+.bg-gold {
+  background: $color-gold;
+}
+
+.bg-yellow {
+  background: $color-yellow;
+}
+
+.bg-brown {
+  background: $color-brown;
+}
+
+.bg-white {
+  background: #fff;
+}
+
+.bg-brown-0 {
+  background: $color-brown-0;
+}
+
+.bg-metro-5 {
+  background: $color-metro-5;
+}
+
+.bg-metro-3 {
+  background: $color-metro-3;
+}
+//flex
+.gap-4 {
+  display: flex;
+  gap: 4px;
+}

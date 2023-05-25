@@ -1,0 +1,75 @@
+@import "../abstracts/_variables.scss";
+@font-face {
+  font-family: "AppleSDGothicNeo";
+  font-weight: 100;
+  /* 브라우저&디바이스 환경에 따른 font 파일 위치 정의 */
+  src: url("../font/AppleSDGothicNeoL.ttf") format("truetype");
+}
+@font-face {
+  font-family: "AppleSDGothicNeo";
+  font-weight: 200;
+  /* 브라우저&디바이스 환경에 따른 font 파일 위치 정의 */
+  src: url("../font/AppleSDGothicNeoM.ttf") format("truetype");
+}
+@font-face {
+  font-family: "AppleSDGothicNeo";
+  font-weight: 300;
+  /* 브라우저&디바이스 환경에 따른 font 파일 위치 정의 */
+  src: url("../font/AppleSDGothicNeoB.ttf") format("truetype");
+}
+@font-face {
+  font-family: "AppleSDGothicNeo";
+  font-weight: 400;
+  /* 브라우저&디바이스 환경에 따른 font 파일 위치 정의 */
+  src: url("../font/AppleSDGothicNeoH.ttf") format("truetype");
+}
+
+.color-blue {
+  color: $color-blue;
+}
+
+.color-red {
+  color: $color-red;
+}
+
+.color-white {
+  color: #fff;
+}
+
+.color-gray {
+  color: $color-dark-gray;
+}
+
+.color-primary {
+  color: $color-primary;
+}
+
+.color-active {
+  color: $color-active;
+}
+.color-orange {
+  color: $color-orange;
+}
+.color-green {
+  color: $color-green;
+}
+.color-brown {
+  color: $color-brown;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.f-size-12 {
+  font-size: 12px;
+}
+.f-size-16 {
+  font-size: 16px;
+}
+.f-size-18 {
+  font-size: 18px;
+}
+.f-size-24 {
+  font-size: 24px;
+}
