@@ -418,40 +418,40 @@ input[type=number].width100 {
   overflow: hidden;
   box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px;
 }
-.chatbot-wrap .message-wrap ul.message {
+.chatbot-wrap .message-wrap .message {
   background: #dce9ff;
   padding: 20px;
   height: calc(100% - 80px);
   overflow-y: scroll;
 }
-.chatbot-wrap .message-wrap ul.message::-webkit-scrollbar {
+.chatbot-wrap .message-wrap .message::-webkit-scrollbar {
   width: 6px;
 }
-.chatbot-wrap .message-wrap ul.message::-webkit-scrollbar-thumb {
+.chatbot-wrap .message-wrap .message::-webkit-scrollbar-thumb {
   background-color: rgba(48, 48, 48, 0.2588235294);
   border-radius: 10px;
 }
-.chatbot-wrap .message-wrap ul.message::-webkit-scrollbar-track {
+.chatbot-wrap .message-wrap .message::-webkit-scrollbar-track {
   background: transparent;
 }
-.chatbot-wrap .message-wrap ul.message li {
+.chatbot-wrap .message-wrap .message li {
   display: flex;
   gap: 10px;
   margin-bottom: 20px;
 }
-.chatbot-wrap .message-wrap ul.message li .profile-wrap {
+.chatbot-wrap .message-wrap .message li .profile-wrap {
   display: flex;
   flex-direction: column;
   gap: 4px;
   align-items: center;
 }
-.chatbot-wrap .message-wrap ul.message li .profile-wrap .img-wrap {
+.chatbot-wrap .message-wrap .message li .profile-wrap .img-wrap {
   width: 30px;
   height: 30px;
   border-radius: 50%;
   background: #a5cef7;
 }
-.chatbot-wrap .message-wrap ul.message li .text-wrap {
+.chatbot-wrap .message-wrap .message li .text-wrap {
   max-width: 70%;
   padding: 12px;
   background: #fff;
@@ -459,10 +459,10 @@ input[type=number].width100 {
   word-break: break-all;
   line-height: 160%;
 }
-.chatbot-wrap .message-wrap ul.message li.user {
+.chatbot-wrap .message-wrap .message li.user {
   justify-content: flex-end;
 }
-.chatbot-wrap .message-wrap ul.message li.user .text-wrap {
+.chatbot-wrap .message-wrap .message li.user .text-wrap {
   border-radius: 10px 0px 10px 10px;
 }
 .chatbot-wrap .message-wrap .input-wrap {

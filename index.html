@@ -9,7 +9,6 @@
     <link rel="stylesheet" href="css/common.css">
     <script src=" https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-
 </head>
 
 <body>
@@ -23,147 +22,50 @@
             <span>궁금한것이 있으신가요?</span>
         </a>
         <div class="message-wrap">
-            <ul id="MessageWrap" class="message">
-                <li class="bot">
-                    <div class="profile-wrap">
-                        <div class="img-wrap">
-                            <img src="" alt="">
+            <div id="MessageScrollWrap" class="message">
+                <ul id="MessageWrap">
+                    <li class="bot">
+                        <div class="profile-wrap">
+                            <div class="img-wrap">
+                                <img src="" alt="">
+                            </div>
+                            <span>Ai챗봇</span>
                         </div>
-                        <span>Ai챗봇</span>
-                    </div>
-                    <p id="chatbot" class="chat text-wrap">
-                        반갑습니다!<br />
-                        Ai 챗봇에게 궁금한것을 물어보세요 &#x1F603 <br /><br />
-                        🚨 주의사항<br />
-                        1. 챗봇의 답변은 정확하지 않을 수 있어요.<br />
-                        2. 답변 내용이 복잡하거나 많을땐 시간이 걸릴 수 있어요.<br />
-                        3. 민감한 개인정보는 절대 공유하지 마세요!<br />
-                    </p>
-                </li>
-                <li class="bot">
-                    <div class="profile-wrap">
-                        <div class="img-wrap">
-                            <img src="" alt="">
+                        <p id="chatbot" class="chat text-wrap">
+                            반갑습니다!<br />
+                            Ai 챗봇에게 궁금한것을 물어보세요 &#x1F603 <br /><br />
+                            🚨 주의사항<br />
+                            1. 챗봇의 답변은 정확하지 않을 수 있어요.<br />
+                            2. 답변 내용이 복잡하거나 많을땐 시간이 걸릴 수 있어요.<br />
+                            3. 민감한 개인정보는 절대 공유하지 마세요!<br />
+                        </p>
+                    </li>
+                    <li class="bot">
+                        <div class="profile-wrap">
+                            <div class="img-wrap">
+                                <img src="" alt="">
+                            </div>
+                            <span>Ai챗봇</span>
                         </div>
-                        <span>Ai챗봇</span>
-                    </div>
-                    <p id="chatbot" class="chat text-wrap">
-                        Ai 챗봇 활용 Tip!<br />
-                        챗봇에게 역할을 지정해주세요. 구체적인 답변을 받는데 도움이 됩니다. <br /><br />
-                        예시)<br />
-                        상담이 필요할때는? <br />
-                        "상담사 역할을 해줘"<br /><br />
-                        면접연습이 필요할때는? <br />
-                        "면접연습 도와줘. 너는 면접관이야"
-                    </p>
-                </li>
-            </ul>
+                        <p id="chatbot" class="chat text-wrap">
+                            Ai 챗봇 활용 Tip!<br />
+                            챗봇에게 역할을 지정해주세요. 구체적인 답변을 받는데 도움이 됩니다. <br /><br />
+                            예시)<br />
+                            상담이 필요할때는? <br />
+                            "상담사 역할을 해줘"<br /><br />
+                            면접연습이 필요할때는? <br />
+                            "면접연습 도와줘. 너는 면접관이야"
+                        </p>
+                    </li>
+                </ul>
+            </div>
             <div class="input-wrap">
                 <textarea id="sendText" placeholder="궁금한것을 챗봇에게 물어보세요!"></textarea>
                 <button type="button" onclick="startChat('#sendText')">보내기</button>
             </div>
         </div>
     </div>
-    <script>
-
-        
-        function sendAPIRequest(messages) {
-            var html = '';
-            const data = {
-                model: 'gpt-3.5-turbo',
-                temperature: 1,
-                n: 1,
-                messages: [
-                    { role: 'user', content: messages },
-                ],
-            }
-
-            $.ajax({
-                url: "https://api.openai.com/v1/chat/completions",
-                method: 'POST',
-                headers: {
-                    Authorization: `***REMOVED***`,
-                    "Content-Type": "application/json",
-                },
-                data: JSON.stringify(data),
-            }).then(function (response) {
-                console.log(response);
-                FnCreatChat(false, response.choices[0].message.content);
-                $("#MessageWrap").scrollTop($("#MessageWrap").height());
-
-            });
-        }
-        function startChat(id) {
-            var message = $(id).val();
-            FnCreatChat(true, message);
-            $(id).val('');
-            $("#MessageWrap").scrollTop($("#MessageWrap").height());
-            sendAPIRequest(message);
-        }
-        function FnCreatChat(isUser, message) {
-            var html = '';
-            if (isUser) {
-                html = `<li class="user">
-                    <p class="user text-wrap">
-                        ${message}
-                    </p>
-                </li>`;
-            } else if (!isUser) {
-                html = `<li class="bot">
-                    <div class="profile-wrap">
-                        <div class="img-wrap">
-                            <img src="" alt="">
-                        </div>
-                        <span>Ai챗봇</span>
-                    </div>
-                    <p id="chatbot" class="chat text-wrap">
-                        ${message}
-                    </p>
-                </li>`;
-            }
-            $("#MessageWrap").append(html);
-        }
-
-        $("#sendText").on("keyup",function(key){
-            if(key.keyCode==13) {
-                startChat('#sendText');
-            }
-        });
-        /*
-        function addMessageHistory(message) {
-            var chatHistory = $('#wrap');
-            var botMessage = $('<div class="bot-message"></div>').html(message);
-            chatHistory.append(botMessage);
-        }
-                function sendAPIRequest(prompt) {
-                    $.ajax({
-                        url: "https://api.openai.com/v1/chat/completions",
-                        method: 'POST',
-                        headers: {
-                            "Content-Type": "application/json",
-                            "Authorization": "***REMOVED***"
-                        },
-                        data: JSON.stringify({
-                            "prompt": prompt,
-                            "temperature": 0,
-                            "max_tokens": 500,
-                            "top_p": 1,
-                            "frequency_penalty": -1,
-                            "presence_penalty": 1
-                        }),
-                        success: function (data) {
-                            var text = data.choices[0].text;
-                            var message = text.replace(/\\n/g, "<br>");
-                            console.log(data);
-                            addMessageHistory(message);
-                        }
-                    });
-                }
-        */
-        
-        //const api_key = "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";
-
-    </script>
 </body>
+<script src="js/script.js"></script>
 
 </html>
